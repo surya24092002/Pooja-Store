@@ -186,6 +186,7 @@ export default function Home() {
 
   useEffect(() => {
     const items = document.querySelectorAll<HTMLElement>('.reveal');
+    if (window.innerWidth <= 650 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     if (!('IntersectionObserver' in window)) {
       items.forEach((item) => item.classList.add('is-visible'));
       return;
@@ -206,11 +207,15 @@ export default function Home() {
 
   useEffect(() => {
     let frame = 0;
+    let topIsVisible = false;
     const onScroll = () => {
       if (frame) return;
       frame = window.requestAnimationFrame(() => {
-        setShowTop(window.scrollY > 500);
-        document.documentElement.style.setProperty('--page-parallax-y', `${-Math.min(window.scrollY * 0.045, 32)}px`);
+        const shouldShowTop = window.scrollY > 500;
+        if (shouldShowTop !== topIsVisible) {
+          topIsVisible = shouldShowTop;
+          setShowTop(shouldShowTop);
+        }
         frame = 0;
       });
     };

@@ -200,7 +200,6 @@ button { color: inherit; }
   border-radius: 50%;
   opacity: .6;
   animation: mandala-turn 95s linear infinite;
-  translate: 0 var(--page-parallax-y, 0px);
   pointer-events: none;
 }
 .hero-mandala::before, .hero-mandala::after {
@@ -616,6 +615,16 @@ button { color: inherit; }
 /* Phone and small tablet */
 @media (max-width: 650px) {
   html { scroll-padding-top: 76px; }
+  .main-header { background: #fff9ed; backdrop-filter: none; }
+  .hero-particles, .falling-petals { display: none; }
+  .brand-om, .temple-hero::before, .hero-pattern, .hero-mandala,
+  .benefit-strip, .products-section::before, .ornament, .art-sparkle, .art-dot,
+  .devotion-band::after, .devotion-mandala, .devotion-mandala span,
+  .devotion-ring, .devotion-diya, .r-one, .r-two, .jasmine-float,
+  .floating-whatsapp { animation: none; }
+  .lamp-image { animation: lamp-arrive 1.2s .15s cubic-bezier(.18,.75,.2,1) both; }
+  .lamp-aura, .lamp-reflection, .incense-smoke { animation: none; }
+  .reveal.is-visible { animation: none; }
   .wrap { width: calc(100% - 34px); }
   .topline { min-height: 35px; padding: 5px 14px; gap: 8px; font-size: 8px; }
   .topline > span { min-width: 0; gap: 5px; line-height: 1.35; }
