@@ -543,11 +543,12 @@ button { color: inherit; }
   border: 1px solid #efd17e;
   border-radius: 999px;
   box-shadow: 0 8px 24px #28100f38;
-  transition: transform .22s ease, box-shadow .22s ease, filter .22s ease;
+  transition: transform .22s ease, box-shadow .22s ease, filter .22s ease, opacity .2s ease, visibility .2s ease;
 }
 .floating-whatsapp { right: 22px; bottom: 22px; min-height: 46px; padding: 0 16px; background: #187c56; color: #fff; font-size: 11px; font-weight: 700; animation: contact-pulse 4s ease-in-out infinite; }
 .floating-call { display: none; }
 .back-to-top { right: 26px; bottom: 82px; width: 42px; height: 42px; border-color: #d7ae5d; background: #fff1cb; color: #78251c; cursor: pointer; animation: back-in .3s ease both; }
+.creator-visible .floating-whatsapp, .creator-visible .floating-call, .creator-visible .back-to-top { opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(8px); }
 .floating-whatsapp:hover, .floating-call:hover, .back-to-top:hover { transform: translateY(-3px); box-shadow: 0 12px 28px #28100f50; filter: brightness(1.05); }
 
 /* Motion is quiet, layered, and disabled for reduced-motion users */

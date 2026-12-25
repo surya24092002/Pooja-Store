@@ -190,7 +190,9 @@ export default function Home() {
   const [lang, setLang] = useState<Language>('en');
   const [menuOpen, setMenuOpen] = useState(false);
   const [showTop, setShowTop] = useState(false);
+  const [creatorVisible, setCreatorVisible] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
+  const creatorRef = useRef<HTMLElement>(null);
   const t = copy[lang];
   const tamil = lang === 'ta';
 
@@ -243,6 +245,18 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
+    const creatorCard = creatorRef.current;
+    if (!creatorCard || !('IntersectionObserver' in window)) return;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      setCreatorVisible(entry.isIntersecting);
+    }, { threshold: 0.01 });
+
+    observer.observe(creatorCard);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
     if (!menuOpen) return;
 
     const closeOnOutsidePointer = (event: PointerEvent) => {
@@ -273,7 +287,7 @@ export default function Home() {
   };
 
   return (
-    <main className={`site${tamil ? ' tamil' : ''}`}>
+    <main className={`site${tamil ? ' tamil' : ''}${creatorVisible ? ' creator-visible' : ''}`}>
       <div className="topline">
         <span><Sparkles size={14} aria-hidden="true" />{t.tagline}</span>
         <div className="language-switch" role="group" aria-label={tamil ? 'மொழியைத் தேர்ந்தெடுக்கவும்' : 'Select language'}>
@@ -441,7 +455,7 @@ export default function Home() {
         <div className="footer-bottom">
           <div className="wrap"><span>© 2027 {t.allRights}</span><button onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })}>{tamil ? 'மேலே செல்ல ↑' : 'Back to top ↑'}</button></div>
         </div>
-        <section className="creator-note wrap" aria-label={t.creatorLine}>
+        <section className="creator-note wrap" aria-label={t.creatorLine} ref={creatorRef}>
           <div className="creator-note-copy">
             <h2>{t.creatorLine}</h2>
             <p>{t.creatorDescription}</p>
