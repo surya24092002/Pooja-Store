@@ -46,6 +46,10 @@ type StoreCopy = {
   hours: string;
   direction: string;
   footerLine: string;
+  creatorLine: string;
+  creatorCredit: string;
+  creatorEmail: string;
+  creatorWhatsApp: string;
   allRights: string;
 };
 
@@ -91,6 +95,10 @@ const copy: Record<Language, StoreCopy> = {
     hours: 'Open daily · Please call for today’s timings',
     direction: 'Get directions',
     footerLine: 'For every prayer, every celebration, every home.',
+    creatorLine: 'Give your business a beautiful place online. Let’s build it together.',
+    creatorCredit: 'Website by Surya',
+    creatorEmail: 'Email Surya',
+    creatorWhatsApp: 'WhatsApp Surya',
     allRights: 'Sri Krishna Pooja Store · Made with devotion',
   },
   ta: {
@@ -134,6 +142,10 @@ const copy: Record<Language, StoreCopy> = {
     hours: 'தினமும் திறந்திருக்கும் · இன்றைய கடை நேரத்தை அறிய அழைக்கவும்',
     direction: 'வழிகாட்டுதலைப் பெறுங்கள்',
     footerLine: 'ஒவ்வொரு வழிபாட்டிற்கும், ஒவ்வொரு இல்லத்திற்கும்.',
+    creatorLine: 'உங்கள் வணிகத்திற்கும் இணையத்தில் ஓர் அழகான இடம் உருவாக்குவோம். இணையதளம் வேண்டுமா? பேசலாம்.',
+    creatorCredit: 'இணையதள உருவாக்கம்: Surya',
+    creatorEmail: 'மின்னஞ்சல்: Surya',
+    creatorWhatsApp: 'WhatsApp: Surya',
     allRights: 'ஸ்ரீ கிருஷ்ணா பூஜா ஸ்டோர் · பக்தியுடன்',
   },
 };
@@ -398,6 +410,14 @@ export default function Home() {
           <Brand tamil={tamil} footer />
           <p>{t.footerLine}</p>
           <a className="footer-phone" href="tel:+919444745661"><Phone size={15} aria-hidden="true" />94447 45661</a>
+        </div>
+        <div className="creator-note wrap">
+          <p>{t.creatorLine}</p>
+          <div className="creator-note-links">
+            <span>{t.creatorCredit}</span>
+            <a href="mailto:suryaprakashklm61@gmail.com">{t.creatorEmail}</a>
+            <a href="https://wa.me/919003593026" target="_blank" rel="noreferrer">{t.creatorWhatsApp}</a>
+          </div>
         </div>
         <div className="footer-bottom">
           <div className="wrap"><span>© 2027 {t.allRights}</span><button onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })}>{tamil ? 'மேலே செல்ல ↑' : 'Back to top ↑'}</button></div>
